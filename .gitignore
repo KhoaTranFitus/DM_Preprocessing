@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Kết quả build book
+_build/
+
+# Dữ liệu (notebook tự tải về)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv
+
+# Không dùng cho đồ án (cài nhầm từ npm)
+node_modules/
+package.json
+package-lock.json

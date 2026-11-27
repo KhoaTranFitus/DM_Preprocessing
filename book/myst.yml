@@ -1,0 +1,9 @@
+version: 1
+project:
+  title: Tiền xử lý dữ liệu
+  toc:
+    - file: index.md
+    - file: 03_temporal_preprocessing.ipynb
+    - file: report.md
+site:
+  template: book-theme
