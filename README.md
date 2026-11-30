@@ -37,4 +37,11 @@ _(bổ sung sau khi cấu hình Jupyter Book)_
 
 ## Link tài nguyên ngoài
 
+
 _(điền)_
+
+
+## Dataset
+- IMDB Large Movie Review Dataset (Maas et al., 2011)
+- Nguồn: https://huggingface.co/datasets/stanfordnlp/imdb
+- Dữ liệu được tự động tải khi chạy notebook đầu tiên, không cần tải thủ công.

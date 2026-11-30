@@ -1,10 +1,21 @@
+# ===== Dùng chung =====
 numpy==2.3.5
 pandas==2.3.3
 matplotlib==3.10.6
 scipy==1.16.3
-statsmodels==0.14.5
 scikit-learn==1.7.2
+ipykernel==6.31.0
+
+# ===== Phần A – Chuỗi thời gian =====
+statsmodels==0.14.5
 arch==8.0.0
 yfinance==1.7.0
 holidays==0.108
-ipykernel==6.31.0
+
+# ===== Phần B – Văn bản =====
+seaborn==0.13.2
+wordcloud==1.9.6
+datasets==5.2.0
+huggingface-hub==2.5.0
+urllib3==2.8.0
+brotli==1.2.1
