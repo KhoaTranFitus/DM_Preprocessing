@@ -14,7 +14,3 @@ data/processed/*
 !data/processed/.gitkeep
 *.csv
 
-# Không dùng cho đồ án (cài nhầm từ npm)
-node_modules/
-package.json
-package-lock.json
