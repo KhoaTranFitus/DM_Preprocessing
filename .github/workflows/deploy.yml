@@ -1,0 +1,41 @@
+# Build Jupyter Book (dùng output đã lưu trong notebook, không chạy lại code) và xuất bản lên GitHub Pages
+name: Deploy book
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: /${{ github.event.repository.name }}   # book nằm ở /DM_Preprocessing/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22          # myst yêu cầu Node ≥ 22
+      - name: Cài Jupyter Book
+        run: npm install -g jupyter-book
+      - name: Build HTML
+        working-directory: book
+        run: jupyter-book build --html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: book/_build/html
+      - id: deployment
+        uses: actions/deploy-pages@v4
