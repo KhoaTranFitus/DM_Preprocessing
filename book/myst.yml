@@ -1,9 +1,14 @@
 version: 1
+
 project:
   title: Tiền xử lý dữ liệu
+  github: https://github.com/KhoaTranFitus/DM_Preprocessing
+
   toc:
     - file: index.md
     - file: 03_temporal_preprocessing.ipynb
+    - file: 06_text_preprocessing.ipynb
     - file: report.md
+
 site:
   template: book-theme
