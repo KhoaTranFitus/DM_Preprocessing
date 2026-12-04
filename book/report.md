@@ -21,7 +21,7 @@ Kết quả cho thấy biến đổi chuỗi về log-return là bước quan tr
 | Tập dữ liệu | Mô tả |
 |---|---|
 | AAPL (2020–2024) | 1.258 phiên giao dịch; giá đóng cửa điều chỉnh và dữ liệu đa biến tài chính. Nguồn: Yahoo Finance; lưu dạng CSV trên Hugging Face. |
-| IMDB | 25.000 mẫu huấn luyện và 25.000 mẫu kiểm thử có nhãn tích cực/tiêu cực. Nguồn: Stanford NLP; tải qua Hugging Face. |
+| IMDB | 50.000 review (25.000/25.000 theo bản gốc); sau khi xóa trùng chia lại 24.791 / 24.791 mẫu kiểm thử có nhãn tích cực/tiêu cực. Nguồn: Stanford NLP; tải qua Hugging Face. |
 
 - Mã nguồn: [GitHub – DM_Preprocessing](https://github.com/KhoaTranFitus/DM_Preprocessing)
 - Jupyter Book: [khoatranfitus.github.io/DM_Preprocessing](https://khoatranfitus.github.io/DM_Preprocessing/)
@@ -403,8 +403,8 @@ all-MiniLM-L6-v2 tạo vector 384 chiều (chuẩn hóa L2), tối đa 256 token
 | Chỉ số                           | TF-IDF 1–2-gram | MiniLM |
 |--------------------------------------|---------------------|------------|
 | K-Means (k = 2): silhouette theo cụm | 0,0019              | 0,0577     |
-| K-Means: ARI cụm – nhãn              | 0,0374              | 0,0195     |
-| K-Means: độ khớp cụm – nhãn          | 59,67%              | 57,00%     |
+| K-Means: ARI cụm – nhãn              | 0,0374              | 0,0194     |
+| K-Means: độ khớp cụm – nhãn          | 59,67%              | 56,97%     |
 | Linear SVM accuracy                  | 89,90%              | 81,76%     |
 | Linear SVM F1 macro                  | 89,90%              | 81,76%     |
 
