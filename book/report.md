@@ -274,7 +274,7 @@ Tách từ tối thiểu (chữ thường, regex \[a-z'\]+) cho ~2,9 triệu tok
 Log-ratio có làm trơn Laplace cho thấy từ đặc trưng lớp tiêu cực là từ cảm xúc (waste, worst, atrocious, laughable, unwatchable), còn lớp tích cực chủ yếu là **tên riêng** (ponyo, miyazaki, matthau…). Mô hình có nguy cơ học bộ phim thay vì cảm xúc.
 
 $$\mathrm{TTR}=\frac{V}{N}$$
-
+với V là số từ khác nhau, N là tổng số token.
 TTR phụ thuộc mạnh vào độ dài (Spearman = −0,812): TTR trung bình theo review còn cho kết quả đảo chiều (neg 0,651 > pos 0,645). Khi so trên **cùng 1 triệu token** (10 seed), lớp tích cực có TTR 0,0409 so với 0,0386 (cao hơn ~5,9%, ổn định 10/10 lần).
 
 #### 3.2.3. Định luật Zipf
