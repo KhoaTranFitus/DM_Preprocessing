@@ -96,7 +96,7 @@ ADF và Phillips–Perron (PP) có H₀ "có nghiệm đơn vị" (dừng khi p 
 | Box-Cox (λ = 1,007) | 0,8462    | ≤ 0,01     | 0,8644   | Không     |
 | Log-return          | < 0,001  | ≥ 0,10     | < 0,001 | Có        |
 
-Log và Box-Cox chỉ ổn định phương sai, không khử xu hướng; sai phân bậc 1 và log-return dừng nên **d = 1**. Chọn **log-return** $r_t=\ln\left(P_t/P_{t-1}\right)$ vì vừa dừng, vừa có đơn vị % để so sánh giữa các mức giá, và khôi phục được giá dự báo $\hat{P}_t=P_{t-1}\,e^{\hat{r}_t}$.
+Log và Box-Cox chỉ ổn định phương sai, không khử xu hướng; sai phân bậc 1 và log-return dừng nên **d = 1**. Chọn **log-return** $r_t=\ln\left(P_t/P_{t-1}\right)$ vì vừa dừng, vừa có đơn vị % để so sánh giữa các mức giá, và khôi phục được giá dự báo $\hat{P}_t=P_{t-1}\ e^{\hat{r}_t}$.
 
 ### 2.4. Phân rã chuỗi thời gian
 
@@ -141,7 +141,7 @@ Bảng đặc trưng còn 1.195 dòng × 28 cột sau khi bỏ các dòng thiế
 | Isolation Forest   | Cửa sổ 10 log-return; contamination 0,02 | 25               | 23                         |
 | STL residual + MAD | Log giá, period 5; robust z > 3,5       | 16               | 9                          |
 
-$$J(A,B)=\frac{|A\cap B|}{|A\cup B|},\qquad z_t^{\text{robust}}=\frac{x_t-\operatorname{med}(x)}{1{,}4826\cdot\operatorname{MAD}(x)}$$
+$$J(A,B)=\frac{|A\cap B|}{|A\cup B|},\qquad z_t^{\text{robust}}=\frac{x_t-\mathrm{med}(x)}{1{,}4826\cdot\mathrm{MAD}(x)}$$
 
 Jaccard giữa các cặp: Z-score – IF = 0, Z-score – STL = 0, **IF – STL = 0,171** (6 ngày chung, đều trong 3/2020). Không ngày nào được cả ba phương pháp cùng báo. Z-score bắt cú sốc một ngày nhưng bỏ sót COVID vì std trượt tăng theo biến động; Isolation Forest bắt giai đoạn bất thường nhưng "lan" sang các ngày lân cận; STL + MAD bắt được cả hai (nếu dùng σ thay MAD chỉ còn 8 dị thường) nhưng dùng dữ liệu tương lai.
 
@@ -348,7 +348,7 @@ So sánh ba phiên bản với Multinomial Naive Bayes: A giữ nguyên, B bỏ 
 
 Áp dụng trên bản B (từ vựng gốc 75.476). Collision rate là tỷ lệ từ bị gộp chung dạng gốc với ít nhất một từ khác. Đánh giá bằng Logistic Regression, Stratified 5-fold CV trên train (vectorizer nằm trong Pipeline), so với baseline bằng t-test cặp.
 
-$$\mathrm{CR}=\frac{\left|\left\{w\in V:\ \exists\,w'\neq w,\ \mathrm{stem}(w')=\mathrm{stem}(w)\right\}\right|}{|V|}$$
+$$\mathrm{CR}=\frac{\left|\left\lbrace w\in V:\ \exists\ w'\neq w,\ \mathrm{stem}(w')=\mathrm{stem}(w)\right\rbrace \right|}{|V|}$$
 
 *Bảng 3.5 – Stemming và lemmatization*
 
@@ -366,9 +366,9 @@ Không phương pháp nào cải thiện accuracy; gộp càng mạnh thì càng
 
 BoW và TF-IDF (n-gram 1, 1–2, 1–3; min_df = 2) học trên train. Word2Vec skip-gram + negative sampling tự cài bằng PyTorch (100 chiều, cửa sổ 5, 3 epoch, từ vựng 28.774 từ), vector review là trung bình vector từ. Cosine, t-SNE và silhouette tính trên mẫu 2.000 review test (1.000/lớp); silhouette dùng **nhãn thật** và khoảng cách cosine trong không gian gốc.
 
-$$\text{tf-idf}(t,d)=\mathrm{tf}(t,d)\cdot\left[\ln\frac{1+N}{1+\mathrm{df}(t)}+1\right],\qquad \cos(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}$$
+$$\text{tf-idf}(t,d)=\mathrm{tf}(t,d)\cdot\left[\ln\frac{1+N}{1+\mathrm{df}(t)}+1\right],\qquad \cos(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\ \lVert\mathbf{b}\rVert}$$
 
-$$s(i)=\frac{b(i)-a(i)}{\max\{a(i),\,b(i)\}}$$
+$$s(i)=\frac{b(i)-a(i)}{\max\lbrace a(i),\ b(i)\rbrace }$$
 
 trong đó N là số review train, df(t) là số review chứa từ t; a(i) và b(i) là khoảng cách cosine trung bình từ review i tới các review cùng lớp và khác lớp.
 
