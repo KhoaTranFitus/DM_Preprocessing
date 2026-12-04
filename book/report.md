@@ -21,7 +21,7 @@ Kết quả cho thấy biến đổi chuỗi về log-return là bước quan tr
 | Tập dữ liệu | Mô tả |
 |---|---|
 | AAPL (2020–2024) | 1.258 phiên giao dịch; giá đóng cửa điều chỉnh và dữ liệu đa biến tài chính. Nguồn: Yahoo Finance; lưu dạng CSV trên Hugging Face. |
-| IMDB | 50.000 review (25.000/25.000 theo bản gốc); sau khi xóa trùng chia lại 24.791 / 24.791 mẫu kiểm thử có nhãn tích cực/tiêu cực. Nguồn: Stanford NLP; tải qua Hugging Face. |
+| IMDB | 50.000 review có nhãn tích cực/tiêu cực (25.000/25.000 theo bản gốc); sau khi xóa 418 review trùng, chia lại train 24.791 / test 24.791. Nguồn: Stanford NLP; tải qua Hugging Face. |
 
 - Mã nguồn: [GitHub – DM_Preprocessing](https://github.com/KhoaTranFitus/DM_Preprocessing)
 - Jupyter Book: [khoatranfitus.github.io/DM_Preprocessing](https://khoatranfitus.github.io/DM_Preprocessing/)
@@ -29,7 +29,7 @@ Kết quả cho thấy biến đổi chuỗi về log-return là bước quan tr
 
 ### 1.3. Môi trường và khả năng tái lập
 
-Thực nghiệm được triển khai bằng Python trong Jupyter Notebook, sử dụng pandas, NumPy, SciPy, statsmodels, scikit-learn và các thư viện xử lý văn bản. Các phiên bản thư viện được quản lý trong requirements.txt. Phần A cố định seed = 42 và sử dụng dữ liệu CSV đã lưu thay vì tải lại từ Yahoo Finance. Jupyter Book được triển khai bằng GitHub Actions lên GitHub Pages.
+Thực nghiệm được triển khai bằng Python trong Jupyter Notebook, sử dụng pandas, NumPy, SciPy, statsmodels, scikit-learn và các thư viện xử lý văn bản. Các phiên bản thư viện được quản lý trong requirements.txt. Cả hai phần cố định seed = 42. Phần A dùng dữ liệu CSV đã lưu trên Hugging Face thay vì tải lại từ Yahoo Finance; Phần B lưu embedding MiniLM vào `data/embeddings/` để không phải mã hóa lại. Khi chạy lại, các kết quả trùng khớp, riêng K-Means trên embedding có thể lệch ở chữ số thập phân thứ tư do tính toán song song. Jupyter Book được triển khai bằng GitHub Actions lên GitHub Pages.
 
 ### 1.4. Quy trình và tiêu chí đánh giá
 
@@ -520,14 +520,24 @@ Bài học chung: tiền xử lý quyết định mô hình có dùng được h
 
 ## TÀI LIỆU THAM KHẢO
 
-Đề bài: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
+**Dữ liệu và mã nguồn**
 
-Repository: https://github.com/KhoaTranFitus/DM_Preprocessing
+1. Đề bài: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/
+2. Repository: https://github.com/KhoaTranFitus/DM_Preprocessing
+3. Jupyter Book: https://khoatranfitus.github.io/DM_Preprocessing/
+4. Dữ liệu AAPL: https://huggingface.co/datasets/khoatran1836/aapl-timeseries-2020-2024
+5. Dữ liệu IMDB: https://huggingface.co/datasets/stanfordnlp/imdb
+6. Maas, A. L., Daly, R. E., Pham, P. T., Huang, D., Ng, A. Y., & Potts, C. (2011). Learning word vectors for sentiment analysis. *Proceedings of ACL 2011*, 142–150.
 
-Jupyter Book: https://khoatranfitus.github.io/DM_Preprocessing/
+**Phương pháp**
 
-AAPL: https://huggingface.co/datasets/khoatran1836/aapl-timeseries-2020-2024
-
-IMDB: https://huggingface.co/datasets/stanfordnlp/imdb
-
-Maas et al. (2011), Learning Word Vectors for Sentiment Analysis: https://aclanthology.org/P11-1015/
+7. Cleveland, R. B., Cleveland, W. S., McRae, J. E., & Terpenning, I. (1990). STL: A seasonal-trend decomposition procedure based on loess. *Journal of Official Statistics, 6*(1), 3–73.
+8. Dickey, D. A., & Fuller, W. A. (1979). Distribution of the estimators for autoregressive time series with a unit root. *Journal of the American Statistical Association, 74*(366), 427–431.
+9. Granger, C. W. J. (1969). Investigating causal relations by econometric models and cross-spectral methods. *Econometrica, 37*(3), 424–438.
+10. Kwiatkowski, D., Phillips, P. C. B., Schmidt, P., & Shin, Y. (1992). Testing the null hypothesis of stationarity against the alternative of a unit root. *Journal of Econometrics, 54*(1–3), 159–178.
+11. Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). Isolation forest. *Proceedings of the 8th IEEE International Conference on Data Mining*, 413–422.
+12. Mikolov, T., Sutskever, I., Chen, K., Corrado, G., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. *Advances in Neural Information Processing Systems 26*, 3111–3119.
+13. Phillips, P. C. B., & Perron, P. (1988). Testing for a unit root in time series regression. *Biometrika, 75*(2), 335–346.
+14. Porter, M. F. (1980). An algorithm for suffix stripping. *Program, 14*(3), 130–137.
+15. Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. *Proceedings of EMNLP-IJCNLP 2019*, 3982–3992.
+16. Sennrich, R., Haddow, B., & Birch, A. (2016). Neural machine translation of rare words with subword units. *Proceedings of ACL 2016*, 1715–1725.
