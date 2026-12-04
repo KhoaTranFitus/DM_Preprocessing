@@ -5,7 +5,7 @@
 ## 1. Thông tin sinh viên
 
 - **Họ và tên:** Trần Đình Khoa
-- **MSSV:** [Điền MSSV]
+- **MSSV:** 24127426
 
 ## 2. Giới thiệu đồ án
 
